@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ti9any - محمل فيديوهات قوي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;700&amp;display=swap');
+        body { font-family: 'Noto Sans Arabic', system-ui, sans-serif; }
+        .hero-bg { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white border-b">
+        <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+            <div class="flex items-center gap-x-3">
+                <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-video text-white text-2xl"></i>
+                </div>
+                <span class="text-3xl font-bold">Ti9any</span>
+            </div>
+            <div class="text-sm text-gray-500">يعمل محليًا على Termux</div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <div class="hero-bg text-white py-14">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h1 class="text-5xl font-bold mb-4">حمّل أي فيديو</h1>
+            <p class="text-xl text-blue-100">من يوتيوب، إنستغرام، تيك توك، فيسبوك وأكثر</p>
+        </div>
+    </div>
+
+    <!-- Main Downloader -->
+    <div class="max-w-4xl mx-auto px-6 -mt-8">
+        <div class="bg-white rounded-3xl shadow-xl border p-8">
+            
+            <!-- URL -->
+            <div class="mb-6">
+                <label class="block text-sm font-medium mb-2">رابط الفيديو</label>
+                <input id="video-url" type="text" 
+                       class="w-full px-5 h-14 border rounded-2xl text-lg"
+                       placeholder="https://youtube.com/...">
+            </div>
+
+            <!-- Type Selection -->
+            <div class="mb-6">
+                <label class="block text-sm font-medium mb-3">نوع التحميل</label>
+                <div class="grid grid-cols-3 gap-3">
+                    <div onclick="selectType(this, 'video')" class="type-card cursor-pointer border-2 border-blue-500 bg-blue-50 rounded-2xl p-4 text-center">
+                        <i class="fa-solid fa-video text-2xl mb-2 text-blue-600"></i>
+                        <div class="font-semibold">فيديو كامل</div>
+                    </div>
+                    <div onclick="selectType(this, 'thumbnail')" class="type-card cursor-pointer border border-gray-200 rounded-2xl p-4 text-center">
+                        <i class="fa-solid fa-image text-2xl mb-2 text-emerald-600"></i>
+                        <div class="font-semibold">صورة مصغرة</div>
+                    </div>
+                    <div onclick="selectType(this, 'segment')" class="type-card cursor-pointer border border-gray-200 rounded-2xl p-4 text-center">
+                        <i class="fa-solid fa-cut text-2xl mb-2 text-purple-600"></i>
+                        <div class="font-semibold">جزء من الفيديو</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quality -->
+            <div id="quality-section" class="mb-6">
+                <label class="block text-sm font-medium mb-3">الجودة</label>
+                <div class="grid grid-cols-5 gap-3">
+                    <div onclick="selectQuality(this, 'best')" class="quality-option cursor-pointer border-2 border-blue-500 bg-blue-50 rounded-2xl p-3 text-center">
+                        <div class="font-semibold text-sm">الأفضل</div>
+                    </div>
+                    <div onclick="selectQuality(this, '1080p')" class="quality-option cursor-pointer border border-gray-200 rounded-2xl p-3 text-center">
+                        <div class="font-semibold text-sm">1080p</div>
+                    </div>
+                    <div onclick="selectQuality(this, '720p')" class="quality-option cursor-pointer border border-gray-200 rounded-2xl p-3 text-center">
+                        <div class="font-semibold text-sm">720p</div>
+                    </div>
+                    <div onclick="selectQuality(this, '480p')" class="quality-option cursor-pointer border border-gray-200 rounded-2xl p-3 text-center">
+                        <div class="font-semibold text-sm">480p</div>
+                    </div>
+                    <div onclick="selectQuality(this, 'audio')" class="quality-option cursor-pointer border border-gray-200 rounded-2xl p-3 text-center">
+                        <div class="font-semibold text-sm">صوت فقط</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Segment Time -->
+            <div id="segment-options" class="hidden mb-6 bg-gray-50 border rounded-2xl p-5">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-sm">وقت البداية</label>
+                        <input id="start-time" type="text" value="00:00:00" class="w-full border px-4 h-11 rounded-xl">
+                    </div>
+                    <div>
+                        <label class="text-sm">وقت النهاية</label>
+                        <input id="end-time" type="text" value="00:01:00" class="w-full border px-4 h-11 rounded-xl">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Download Button -->
+            <button onclick="startDownload()" 
+                    class="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white text-lg font-semibold rounded-2xl flex items-center justify-center gap-x-3">
+                <i class="fa-solid fa-download"></i>
+                <span>ابدأ التحميل</span>
+            </button>
+            
+            <div class="text-center mt-4 text-xs text-gray-400">
+                يعمل محليًا باستخدام yt-dlp
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedType = 'video';
+        let selectedQuality = 'best';
+
+        function selectType(element, type) {
+            document.querySelectorAll('.type-card').forEach(el => {
+                el.classList.remove('border-blue-500', 'bg-blue-50');
+                el.classList.add('border-gray-200');
+            });
+            element.classList.remove('border-gray-200');
+            element.classList.add('border-blue-500', 'bg-blue-50');
+            selectedType = type;
+
+            const qualitySection = document.getElementById('quality-section');
+            const segmentSection = document.getElementById('segment-options');
+            
+            if (type === 'thumbnail') {
+                qualitySection.style.display = 'none';
+                segmentSection.style.display = 'none';
+            } else if (type === 'segment') {
+                qualitySection.style.display = 'block';
+                segmentSection.style.display = 'block';
+            } else {
+                qualitySection.style.display = 'block';
+                segmentSection.style.display = 'none';
+            }
+        }
+
+        function selectQuality(element, quality) {
+            document.querySelectorAll('.quality-option').forEach(el => {
+                el.classList.remove('border-blue-500', 'bg-blue-50');
+                el.classList.add('border-gray-200');
+            });
+            element.classList.remove('border-gray-200');
+            element.classList.add('border-blue-500', 'bg-blue-50');
+            selectedQuality = quality;
+        }
+
+        async function startDownload() {
+            const url = document.getElementById('video-url').value.trim();
+            if (!url) {
+                alert("الرجاء إدخال رابط الفيديو");
+                return;
+            }
+
+            const payload = {
+                url: url,
+                quality: selectedQuality,
+                type: selectedType
+            };
+
+            if (selectedType === 'segment') {
+                payload.start = document.getElementById('start-time').value;
+                payload.end = document.getElementById('end-time').value;
+            }
+
+            const btn = event.currentTarget;
+            const originalText = btn ? btn.innerHTML : '';
+            
+            try {
+                const response = await fetch('/download', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const downloadUrl = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = downloadUrl;
+                    a.download = response.headers.get('Content-Disposition')?.split('filename=')[1] || 'download.mp4';
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    window.URL.revokeObjectURL(downloadUrl);
+                } else {
+                    const error = await response.json();
+                    alert("خطأ: " + error.error);
+                }
+            } catch (err) {
+                alert("حدث خطأ في الاتصال بالخادم");
+                console.error(err);
+            }
+        }
+
+        // Set default
+        window.onload = function() {
+            const firstType = document.querySelector('.type-card');
+            if (firstType) firstType.classList.add('border-blue-500', 'bg-blue-50');
+            
+            const firstQuality = document.querySelector('.quality-option');
+            if (firstQuality) firstQuality.classList.add('border-blue-500', 'bg-blue-50');
+        }
+    </script>
+</body>
+</html>
